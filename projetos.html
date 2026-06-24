@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Projetos</title>
+
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1051/1051277.png">
+
+  <script>
+    const tema = localStorage.getItem("tema");
+    if (tema === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Projetos</h1>
+
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a class="active" href="projetos.html">Projetos</a>
+  </nav>
+
+  <button class="tema-btn" onclick="toggleTema()">Tema</button>
+</header>
+
+<main>
+
+<section class="projects-grid">
+
+  <div class="project-card">
+    <img src="tela1.png" alt="Projeto 1">
+
+    <h2>Site básico HTML/CSS</h2>
+
+    <p>Projeto desenvolvido em conjunto com mais dois amigos, onde criamos um site para listar nossos jogos favoritos e a premiação de cada jogo, praticando estruturação de páginas e trabalho em equipe.</p>
+
+    <div class="buttons">
+      <a href="https://github.com/LuizeraTimoteo/Site-HTML-CSS" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="tela2.png" alt="Projeto 2">
+
+    <h2>Landing Page</h2>
+
+    <p>Landing page responsiva desenvolvida com o objetivo de treinar e aprimorar habilidades em CSS, especialmente em adaptação de layout para diferentes tamanhos de tela e boas práticas de responsividade.</p>
+
+    <div class="buttons">
+      <a href="https://github.com/LuizeraTimoteo/LandingPage-Nova" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <img src="tela3.png" alt="Projeto 3">
+
+    <h2>Calculadora Java</h2>
+
+    <p>Aplicação de calculadora desenvolvida em Java com interface gráfica, permitindo realizar operações matemáticas básicas em uma janela interativa.</p>
+
+    <div class="buttons">
+      <a href="https://github.com/LuizeraTimoteo/CalculadoraJava" target="_blank">GitHub</a>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p>Luiz Fernando Timoteo de Oliveira</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

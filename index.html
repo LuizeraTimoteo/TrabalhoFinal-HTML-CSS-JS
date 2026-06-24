@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Portfólio</title>
+
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1051/1051277.png">
+
+  <script>
+    const tema = localStorage.getItem("tema");
+    if (tema === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Portfólio</h1>
+
+  <nav class="menu">
+    <a class="active" href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+  </nav>
+
+  <button class="tema-btn" onclick="toggleTema()">Tema</button>
+</header>
+
+<main>
+
+<section class="perfil">
+  <img src="eu.png" alt="Minha foto">
+
+  <div>
+    <h2>Luiz Fernando Timoteo de Oliveira</h2>
+    <p>Estudante de Engenharia de Software na UNIFIL</p>
+
+    <p id="extra" class="texto-extra">
+      Estudo Engenharia de Software e estou sempre tentando evoluir na área de tecnologia. 
+      Gosto bastante de desenvolvimento web e de aprender na prática, criando projetos com HTML, CSS e JavaScript pra melhorar minhas habilidades aos poucos.
+    </p>
+
+    <button id="btn-vermais" onclick="toggleTexto()">Ver mais</button>
+  </div>
+</section>
+
+<section class="card" style="text-align: center;">
+  <h2>Redes sociais</h2>
+
+  <div class="redes">
+    <a href="https://github.com/LuizeraTimoteo" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+    </a>
+
+    <a href="https://www.linkedin.com/in/luiz-timoteo-b7400a30a/" target="_blank">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn">
+    </a>
+
+    <a onclick="toggleEmail()">
+      <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Gmail">
+    </a>
+  </div>
+
+  <div id="email-box" class="email-box">
+    luiz.timoteo@edu.unifil.com
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Luiz Fernando Timoteo de Oliveira</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

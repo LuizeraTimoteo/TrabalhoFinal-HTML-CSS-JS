@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Sobre</title>
+
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/1051/1051277.png">
+
+  <script>
+    const tema = localStorage.getItem("tema");
+    if (tema === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1>Sobre mim</h1>
+
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a class="active" href="sobre.html">Sobre</a>
+    <a href="projetos.html">Projetos</a>
+  </nav>
+
+  <button class="tema-btn" onclick="toggleTema()">Tema</button>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Quem sou eu</h2>
+  <p>
+    Me chamo Luiz Fernando Timoteo de Oliveira, estudo Engenharia de Software na UNIFIL e venho construindo minha base na área de tecnologia aos poucos, na prática mesmo.
+    Gosto bastante da parte de desenvolvimento porque consigo ver as coisas funcionando de verdade, não só teoria.
+
+    Já tive contato com desenvolvimento web e também com backend, principalmente usando Java e Python, além de banco de dados com SQL.
+    Ainda estou aprendendo muita coisa, mas gosto de ir testando, errando e ajustando até fazer funcionar do meu jeito.
+
+    No fim, meu foco é evoluir como desenvolvedor e conseguir criar sistemas completos, não só interfaces bonitas, mas coisas que realmente funcionem bem por trás também.
+  </p>
+</section>
+
+<section class="card">
+  <h2 style="text-align:center;">Hard Skills</h2>
+
+  <div class="skills hard">
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"></div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"></div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"></div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"></div>
+    <div class="skill"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"></div>
+    <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/2772/2772128.png"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="text-align:center;">Soft Skills</h2>
+
+  <div class="skills soft">
+    <div class="skill">Comunicação</div>
+    <div class="skill">Trabalho em equipe</div>
+    <div class="skill">Aprendizado rápido</div>
+    <div class="skill">Resolução de problemas</div>
+    <div class="skill">Persistência</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Luiz Fernando Timoteo de Oliveira</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

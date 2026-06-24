@@ -1,0 +1,359 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tipografia fluida: O tamanho da fonte cresce de acordo com a tela */
+html {
+  background: #f2f2f2;
+  color: #000;
+  font-size: clamp(16px, 1.5vw, 18px); 
+}
+
+html.dark {
+  background: #111;
+  color: #fff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: inherit;
+  color: inherit;
+  /* Remova ou apague a linha do padding-top que estava aqui */
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza todo o conteúdo do main */
+}
+
+.topo {
+  position: sticky; /* Alterado de fixed para sticky */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(15px, 2vw, 20px) clamp(20px, 5vw, 40px);
+  flex-wrap: wrap;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.topo h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #00bcd4;
+  color: black;
+}
+
+.tema-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tema-btn:hover {
+  background: #00bcd4;
+  color: black;
+}
+
+/* --- Cartões e Layout Geral --- */
+.card, .perfil {
+  background: white;
+  width: 90%;
+  max-width: 900px; /* Limita a largura em monitores gigantes */
+  margin: 0 auto 25px auto;
+  padding: clamp(20px, 4vw, 30px);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+html.dark .card,
+html.dark .perfil,
+html.dark .project-card {
+  background: #222;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* --- Perfil --- */
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 3vw, 30px);
+}
+
+/* A imagem agora diminui em telas menores automaticamente */
+.perfil img {
+  width: clamp(120px, 25vw, 180px);
+  height: clamp(120px, 25vw, 180px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #000;
+  flex-shrink: 0; /* Impede que a foto seja amassada */
+}
+
+html.dark .perfil img {
+  border-color: #fff;
+}
+
+.perfil div {
+  flex: 1;
+}
+
+.perfil h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-bottom: 10px;
+}
+
+.texto-extra {
+  display: none;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.texto-extra.ativo {
+  display: block;
+}
+
+#btn-vermais {
+  background: #000;
+  color: #fff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.2s;
+  font-size: 1rem;
+}
+
+#btn-vermais:hover {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+html.dark #btn-vermais {
+  background: #fff;
+  color: #000;
+}
+
+/* --- Redes e Contato --- */
+.redes {
+  display: flex;
+  justify-content: center;
+  gap: clamp(15px, 4vw, 30px);
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.redes img {
+  width: clamp(45px, 10vw, 60px);
+  height: clamp(45px, 10vw, 60px);
+  animation: pulsar 3s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.redes img:hover {
+  transform: scale(1.2);
+  filter: brightness(1.2) drop-shadow(0 0 6px rgba(0, 188, 212, 0.6));
+}
+
+.email-box {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: 0.4s;
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+  word-break: break-all; /* Impede que o email vaze da tela no celular */
+}
+
+.email-box.ativo {
+  max-height: 100px;
+  opacity: 1;
+  padding-top: 10px;
+}
+
+/* --- Skills --- */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 2vw, 15px);
+  margin-top: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.skills.hard img {
+  width: clamp(40px, 8vw, 55px);
+  height: clamp(40px, 8vw, 55px);
+  object-fit: contain;
+  animation: pulsar 3s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.skills.hard img:hover {
+  transform: scale(1.2);
+}
+
+.skills.soft .skill {
+  background: #000;
+  color: #fff;
+  padding: 10px clamp(12px, 2vw, 20px);
+  border-radius: 20px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+html.dark .skills.soft .skill {
+  background: #333;
+}
+
+/* --- Projetos Grid Inteligente --- */
+.projects-grid {
+  display: grid;
+  /* Auto-fit: cria quantas colunas couberem, nunca menores que 280px */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto 30px auto;
+}
+
+.project-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: transform 0.2s;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.project-card h2 {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: auto; /* Empurra o botão pro final do card */
+}
+
+.buttons a {
+  padding: 10px 20px;
+  background: #000;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.2s;
+  font-weight: bold;
+}
+
+.buttons a:hover {
+  transform: scale(1.05);
+  background: #00bcd4;
+  color: #000;
+}
+
+html.dark .buttons a {
+  background: #fff;
+  color: #000;
+}
+
+html.dark .buttons a:hover {
+  background: #00bcd4;
+}
+
+/* --- Footer --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #111;
+  color: white;
+  width: 100%;
+  margin-top: auto; /* Garante que o footer fique no fim da página */
+}
+
+@keyframes pulsar {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* --- Media Queries (Refinamento para Mobile) --- */
+@media (max-width: 768px) {
+  .topo {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .menu {
+    width: 100%;
+  }
+
+  .perfil {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .perfil img {
+    margin-bottom: 10px;
+  }
+}
